@@ -17,9 +17,9 @@ print_progress() {
 check_compatibility() {
   print_progress "checking compatibility"
   
-  # if android != 10
-  if [ ! $API -eq "29" ]; then
-    abort "This module is for android 10 only"
+  # if android < 10
+  if [ $API -lt "29" ]; then
+    abort "This module requires Android 10 or higher"
   fi
   
   # if shared_prefs dir doesn't exist or Google app isn't installed
